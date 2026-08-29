@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Vantage — Global Management Consultancy</title>
+<meta name="description" content="Quantum Vantage is a global management consultancy advising on private equity, private debt, investments, and precision manufacturing. Headquartered in Florida, USA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Archivo:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#060D1A;
+  --navy-900:#0A1628;
+  --navy-800:#0F2138;
+  --navy-700:#16304F;
+  --ivory:#F4F1E9;
+  --ivory-dim:#CFCBBE;
+  --gold:#C2A14D;
+  --gold-bright:#DDBE6E;
+  --steel:#7C8797;
+  --hairline:rgba(194,161,77,.28);
+  --hairline-soft:rgba(244,241,233,.12);
+  --max:1240px;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Archivo',-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy-900);
+  color:var(--ivory);
+  font-family:var(--font-body);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--navy-950)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+img{max-width:100%;display:block}
+
+/* ---------- utility ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--gold);flex:none}
+h1,h2,h3{font-family:var(--font-display);font-weight:300;letter-spacing:-.01em}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.19,1,.22,1),transform .9s cubic-bezier(.19,1,.22,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  backdrop-filter:blur(14px);
+  background:rgba(6,13,26,.72);
+  border-bottom:1px solid var(--hairline-soft);
+  transition:background .4s;
+}
+.nav-inner{
+  max-width:var(--max);margin:0 auto;
+  padding:0 clamp(20px,4vw,56px);
+  height:76px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{width:34px;height:34px;flex:none}
+.logo-text{font-family:var(--font-display);font-weight:400;font-size:19px;letter-spacing:.02em}
+.logo-text em{font-style:normal;color:var(--gold)}
+.nav-links{display:flex;gap:38px;align-items:center}
+.nav-links a{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ivory-dim);transition:color .25s;position:relative;padding:6px 0;
+}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--ivory)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  border:1px solid var(--gold);color:var(--gold)!important;
+  padding:10px 22px!important;
+}
+.nav-cta:hover{background:var(--gold);color:var(--navy-950)!important}
+.nav-cta::after{display:none}
+.menu-btn{display:none;background:none;border:none;color:var(--ivory);font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;cursor:pointer;text-transform:uppercase;padding:8px}
+
+/* ---------- hero ---------- */
+header{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 620px at 82% 30%, rgba(22,48,79,.55), transparent 62%),
+    var(--navy-950);
+}
+.grid-lines{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(244,241,233,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244,241,233,.035) 1px, transparent 1px);
+  background-size:96px 96px;
+  mask-image:radial-gradient(1200px 800px at 70% 40%, #000 30%, transparent 78%);
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:var(--max);margin:0 auto;width:100%;
+  padding:150px clamp(20px,4vw,56px) 60px;
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:60px;align-items:center;
+}
+.hero-copy h1{
+  font-size:clamp(42px,5.6vw,78px);
+  line-height:1.06;
+  margin:28px 0 30px;
+}
+.hero-copy h1 .gold{color:var(--gold-bright);font-style:italic;font-weight:400}
+.hero-sub{
+  max-width:520px;color:var(--ivory-dim);font-size:17px;line-height:1.75;margin-bottom:44px;
+}
+.hero-actions{display:flex;gap:18px;flex-wrap:wrap}
+.btn{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+  padding:16px 34px;border:1px solid var(--gold);cursor:pointer;transition:all .3s;display:inline-block;
+}
+.btn-solid{background:var(--gold);color:var(--navy-950)}
+.btn-solid:hover{background:var(--gold-bright);border-color:var(--gold-bright)}
+.btn-ghost{color:var(--gold);background:transparent}
+.btn-ghost:hover{background:rgba(194,161,77,.1)}
+.hero-meta{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--steel);margin-top:56px;display:flex;gap:28px;flex-wrap:wrap;
+}
+.hero-meta span b{color:var(--gold);font-weight:400}
+
+/* dial */
+.dial-wrap{position:relative;display:flex;justify-content:center}
+.dial{width:min(440px,88%);height:auto;overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+  .ring-ticks{animation:spin 90s linear infinite;transform-origin:250px 250px}
+  .ring-inner{animation:spin-rev 140s linear infinite;transform-origin:250px 250px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spin-rev{to{transform:rotate(-360deg)}}
+}
+
+/* ---------- ledger strip ---------- */
+.ledger{
+  border-top:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+  background:var(--navy-950);
+}
+.ledger-inner{
+  max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.ledger-cell{
+  padding:38px 26px;border-left:1px solid var(--hairline-soft);
+}
+.ledger-cell:first-child{border-left:none;padding-left:0}
+.ledger-num{
+  font-family:var(--font-display);font-size:clamp(30px,3vw,42px);font-weight:300;color:var(--gold-bright);line-height:1;
+}
+.ledger-num sup{font-size:.45em;top:-.8em;color:var(--gold)}
+.ledger-label{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--steel);margin-top:12px;line-height:1.7;
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(90px,10vw,150px) 0;position:relative}
+.section-head{max-width:780px;margin-bottom:clamp(48px,6vw,84px)}
+.section-head h2{font-size:clamp(32px,3.8vw,52px);line-height:1.14;margin-top:26px}
+.section-head p{color:var(--ivory-dim);margin-top:22px;font-size:17px;max-width:640px}
+
+/* firm */
+.firm{background:linear-gradient(180deg,var(--navy-900),var(--navy-950))}
+.firm-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,96px);align-items:start}
+.firm-lede{
+  font-family:var(--font-display);font-weight:300;
+  font-size:clamp(22px,2.4vw,30px);line-height:1.45;color:var(--ivory);
+}
+.firm-lede em{color:var(--gold-bright);font-style:italic}
+.firm-body p{color:var(--ivory-dim);margin-bottom:20px;font-size:16.5px}
+.firm-body .spec{
+  margin-top:34px;border-top:1px solid var(--hairline);
+}
+.spec-row{
+  display:flex;justify-content:space-between;gap:20px;
+  padding:16px 0;border-bottom:1px solid var(--hairline-soft);
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+}
+.spec-row dt{color:var(--steel)}
+.spec-row dd{color:var(--ivory);text-align:right}
+
+/* capabilities */
+.caps{background:var(--navy-950)}
+.caps-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--hairline);border-left:1px solid var(--hairline-soft);
+}
+.cap{
+  border-right:1px solid var(--hairline-soft);border-bottom:1px solid var(--hairline-soft);
+  padding:44px 36px 52px;position:relative;transition:background .4s;
+  min-height:320px;display:flex;flex-direction:column;
+}
+.cap:hover{background:rgba(22,48,79,.35)}
+.cap-code{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.26em;color:var(--gold);
+  display:flex;align-items:center;gap:10px;margin-bottom:26px;
+}
+.cap-code::after{content:'';height:1px;flex:1;background:var(--hairline-soft)}
+.cap h3{font-size:24px;line-height:1.25;margin-bottom:16px;font-weight:400}
+.cap p{color:var(--ivory-dim);font-size:15px;flex:1}
+.cap-more{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-top:26px;opacity:0;transform:translateX(-6px);transition:all .35s;
+}
+.cap:hover .cap-more{opacity:1;transform:none}
+
+/* approach */
+.approach{background:var(--ivory);color:var(--navy-950)}
+.approach .eyebrow{color:#8A6D1F}
+.approach .eyebrow::before{background:#8A6D1F}
+.approach .section-head p{color:#4A5261}
+.approach h2{color:var(--navy-950)}
+.steps{border-top:1px solid rgba(10,22,40,.2)}
+.step{
+  display:grid;grid-template-columns:130px minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);
+  padding:44px 0;border-bottom:1px solid rgba(10,22,40,.14);align-items:start;
+}
+.step-num{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.24em;color:#8A6D1F;padding-top:8px;
+}
+.step h3{font-size:26px;color:var(--navy-950);font-weight:400}
+.step p{color:#4A5261;font-size:15.5px}
+
+/* leadership */
+.leadership{background:var(--navy-900)}
+.lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline-soft);border:1px solid var(--hairline-soft)}
+.lead-card{background:var(--navy-950);padding:42px 34px}
+.lead-role{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;
+}
+.lead-card h3{font-size:21px;font-weight:400;margin-bottom:14px}
+.lead-card p{color:var(--ivory-dim);font-size:14.5px}
+.lead-note{
+  margin-top:44px;padding-top:28px;border-top:1px solid var(--hairline);
+  font-family:var(--font-display);font-style:italic;font-size:20px;color:var(--ivory-dim);max-width:720px;
+}
+.lead-note b{color:var(--gold-bright);font-weight:400}
+
+/* reach */
+.reach{background:var(--navy-950)}
+.reach-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,90px);align-items:start}
+.region{padding:26px 0;border-bottom:1px solid var(--hairline-soft);display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline}
+.region:first-child{border-top:1px solid var(--hairline)}
+.region-name{font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.region p{color:var(--ivory-dim);font-size:15px}
+
+/* insights */
+.insights{background:linear-gradient(180deg,var(--navy-950),var(--navy-900))}
+.insight-list{border-top:1px solid var(--hairline)}
+.insight{
+  display:grid;grid-template-columns:150px 1fr auto;gap:clamp(20px,4vw,60px);align-items:center;
+  padding:34px 0;border-bottom:1px solid var(--hairline-soft);transition:padding-left .3s;cursor:pointer;
+}
+.insight:hover{padding-left:14px}
+.insight-tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--steel)}
+.insight h3{font-size:clamp(19px,2vw,24px);font-weight:400;line-height:1.35}
+.insight-arrow{color:var(--gold);font-size:20px;transition:transform .3s}
+.insight:hover .insight-arrow{transform:translateX(8px)}
+.insight:hover h3{color:var(--gold-bright)}
+
+/* contact */
+.contact{background:var(--navy-950);border-top:1px solid var(--hairline)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,90px)}
+.contact h2{font-size:clamp(36px,4.5vw,60px);line-height:1.1;margin-top:26px}
+.contact h2 em{color:var(--gold-bright);font-style:italic;font-weight:400}
+.contact-info{padding-top:20px}
+.contact-block{padding:24px 0;border-bottom:1px solid var(--hairline-soft)}
+.contact-block:first-child{border-top:1px solid var(--hairline)}
+.contact-label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--steel);margin-bottom:8px}
+.contact-block p,.contact-block a{font-size:17px;color:var(--ivory)}
+.contact-block a:hover{color:var(--gold-bright)}
+.contact .btn{margin-top:40px}
+
+/* footer */
+footer{background:var(--navy-950);border-top:1px solid var(--hairline-soft);padding:44px 0}
+.foot-inner{
+  max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.foot-inner p{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .hero-inner{grid-template-columns:1fr;padding-top:130px}
+  .dial-wrap{order:-1}
+  .dial{width:min(300px,70%)}
+  .caps-grid{grid-template-columns:repeat(2,1fr)}
+  .lead-grid{grid-template-columns:1fr}
+  .firm-grid,.reach-grid,.contact-grid{grid-template-columns:1fr}
+  .ledger-inner{grid-template-columns:repeat(2,1fr)}
+  .ledger-cell{padding-left:0;border-left:none}
+}
+@media(max-width:720px){
+  .nav-links{
+    position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;
+    background:var(--navy-950);border-bottom:1px solid var(--hairline);
+    display:none;padding:10px 0 26px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 24px;width:100%;text-align:center}
+  .nav-cta{border:none;color:var(--gold)!important}
+  .menu-btn{display:block}
+  .caps-grid{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr;gap:10px;padding:34px 0}
+  .region{grid-template-columns:1fr;gap:6px}
+  .insight{grid-template-columns:1fr;gap:10px}
+  .insight-arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top" aria-label="Quantum Vantage home">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="#C2A14D" stroke-width="1"/>
+        <circle cx="20" cy="20" r="10.5" stroke="#C2A14D" stroke-width="1" opacity=".55"/>
+        <path d="M20 2v6M20 32v6M2 20h6M32 20h6" stroke="#C2A14D" stroke-width="1"/>
+        <circle cx="20" cy="20" r="2.4" fill="#DDBE6E"/>
+        <path d="M20 20 30 10" stroke="#DDBE6E" stroke-width="1.2"/>
+      </svg>
+      <span class="logo-text">Quantum <em>Vantage</em></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="navlinks" onclick="toggleMenu(this)">Menu</button>
+    <div class="nav-links" id="navlinks">
+      <a href="#firm">The Firm</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#approach">Approach</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact" class="nav-cta">Engage Us</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Global Management Consultancy · Florida, USA</div>
+      <h1>Counsel calibrated to the <span class="gold">finest tolerance</span>.</h1>
+      <p class="hero-sub">Quantum Vantage advises investors, owners, and operators at the intersection of private capital and advanced industry — where strategic judgment must hold to the same tolerances as the assets it governs.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#capabilities">Our Capabilities</a>
+        <a class="btn btn-ghost" href="#contact">Start a Conversation</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>60+</b> yrs combined leadership</span>
+        <span><b>4</b> continents served</span>
+        <span><b>1</b> standard: precision</span>
+      </div>
+    </div>
+    <div class="dial-wrap" aria-hidden="true">
+      <svg class="dial" viewBox="0 0 500 500" fill="none">
+        <g class="ring-ticks" stroke="#C2A14D" opacity=".8">
+          <circle cx="250" cy="250" r="228" stroke-width="1" opacity=".35"/>
+          <g id="ticks"></g>
+        </g>
+        <g class="ring-inner">
+          <circle cx="250" cy="250" r="150" stroke="#C2A14D" stroke-width="1" opacity=".4"/>
+          <g id="ticks-inner"></g>
+        </g>
+        <circle cx="250" cy="250" r="86" stroke="#DDBE6E" stroke-width="1" opacity=".5"/>
+        <path d="M250 250 L392 108" stroke="#DDBE6E" stroke-width="1.4"/>
+        <circle cx="392" cy="108" r="4" fill="#DDBE6E"/>
+        <circle cx="250" cy="250" r="5" fill="#DDBE6E"/>
+        <path d="M250 14v22M250 464v22M14 250h22M464 250h22" stroke="#C2A14D" stroke-width="1.2"/>
+        <text x="250" y="262" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" letter-spacing="4" fill="#7C8797">QV·26.5°N</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="ledger">
+  <div class="ledger-inner">
+    <div class="ledger-cell reveal"><div class="ledger-num">60<sup>+</sup></div><div class="ledger-label">Years of combined senior leadership experience</div></div>
+    <div class="ledger-cell reveal"><div class="ledger-num">5</div><div class="ledger-label">Core disciplines under one advisory roof</div></div>
+    <div class="ledger-cell reveal"><div class="ledger-num">4</div><div class="ledger-label">Continents across which mandates are executed</div></div>
+    <div class="ledger-cell reveal"><div class="ledger-num">1</div><div class="ledger-label">Senior partner accountable on every engagement</div></div>
+  </div>
+</div>
+
+<section class="firm" id="firm">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Firm</div>
+      <h2>Built by operators. Trusted by principals.</h2>
+    </div>
+    <div class="firm-grid">
+      <div class="reveal">
+        <p class="firm-lede">We founded Quantum Vantage on a simple conviction: the counsel that governs capital should be held to <em>engineering-grade standards</em> — measured, tested, and accountable to outcomes.</p>
+      </div>
+      <div class="firm-body reveal">
+        <p>Headquartered in Florida and operating globally, Quantum Vantage is a management consultancy serving investment firms, family offices, and industrial owners. Our management team brings more than sixty years of combined experience across private equity, private credit, cross-border investment, and advanced manufacturing.</p>
+        <p>We work in small senior teams, take a limited number of mandates, and stay engaged through execution. Clients retain us not for reports, but for decisions that hold.</p>
+        <dl class="spec">
+          <div class="spec-row"><dt>Headquarters</dt><dd>Florida, USA</dd></div>
+          <div class="spec-row"><dt>Coverage</dt><dd>Americas · Europe · Middle East · Asia</dd></div>
+          <div class="spec-row"><dt>Model</dt><dd>Senior-led · Mandate-limited</dd></div>
+          <div class="spec-row"><dt>Founded on</dt><dd>60+ years combined experience</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="caps" id="capabilities">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Capabilities</div>
+      <h2>Five disciplines. One standard of rigor.</h2>
+      <p>Every engagement is led by a senior partner and built on the same analytical foundation — institutional-grade diligence, defensible valuation, and execution discipline.</p>
+    </div>
+    <div class="caps-grid">
+      <article class="cap reveal">
+        <div class="cap-code">MANAGEMENT CONSULTING</div>
+        <h3>Strategy &amp; Corporate Advisory</h3>
+        <p>Growth strategy, operating-model design, governance, and transformation programs for owners and boards — engineered for execution, not the shelf.</p>
+        <div class="cap-more">Explore →</div>
+      </article>
+      <article class="cap reveal">
+        <div class="cap-code">PRIVATE EQUITY</div>
+        <h3>Private Equity Advisory</h3>
+        <p>Deal origination support, commercial and operational due diligence, value-creation planning, and exit readiness across the fund lifecycle.</p>
+        <div class="cap-more">Explore →</div>
+      </article>
+      <article class="cap reveal">
+        <div class="cap-code">PRIVATE DEBT</div>
+        <h3>Private Credit &amp; Structuring</h3>
+        <p>Direct lending strategy, credit underwriting frameworks, covenant architecture, and special-situations advisory for lenders and borrowers alike.</p>
+        <div class="cap-more">Explore →</div>
+      </article>
+      <article class="cap reveal">
+        <div class="cap-code">INVESTMENTS</div>
+        <h3>Investment &amp; Portfolio Advisory</h3>
+        <p>Asset allocation, manager selection, co-investment evaluation, and portfolio construction for institutions and family offices worldwide.</p>
+        <div class="cap-more">Explore →</div>
+      </article>
+      <article class="cap reveal">
+        <div class="cap-code">MANUFACTURING</div>
+        <h3>Industrial &amp; Manufacturing</h3>
+        <p>Operational excellence, supply-chain resilience, footprint strategy, and turnaround leadership for manufacturers navigating global demand shifts.</p>
+        <div class="cap-more">Explore →</div>
+      </article>
+      <article class="cap reveal">
+        <div class="cap-code">PRECISION MANUFACTURING</div>
+        <h3>Precision Manufacturing</h3>
+        <p>Specialist counsel for high-tolerance sectors — aerospace, medical devices, semiconductors, and advanced components — where quality systems and capital intensity define the winners.</p>
+        <div class="cap-more">Explore →</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Approach</div>
+      <h2>The tolerance method</h2>
+      <p>We borrowed our operating discipline from the factory floor: specify, measure, machine, inspect. Strategy deserves nothing less.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">STEP 01 — SPECIFY</div>
+        <h3>Define the decision</h3>
+        <p>Every mandate begins with a precise statement of the decision at stake, the constraints that bind it, and the standard of evidence it requires. Ambiguity is removed before analysis begins.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 02 — MEASURE</div>
+        <h3>Establish the baseline</h3>
+        <p>Primary diligence, market calibration, and financial modeling built from first principles — so every recommendation traces back to verifiable data, not consensus opinion.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 03 — MACHINE</div>
+        <h3>Engineer the answer</h3>
+        <p>Strategy, structure, and execution plans developed with the client's team in the room. We pressure-test against downside scenarios before anything reaches a board.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">STEP 04 — INSPECT</div>
+        <h3>Stay through execution</h3>
+        <p>We remain engaged through implementation, measuring outcomes against the original specification. Counsel is only finished when the result holds tolerance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="leadership" id="leadership">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Leadership</div>
+      <h2>A senior team, not a leverage pyramid.</h2>
+      <p>More than sixty years of combined experience across global capital markets, cross-border structuring, and industrial operations — and a senior partner on every engagement, from first meeting to final result.</p>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card reveal">
+        <div class="lead-role">Investment &amp; Capital Markets</div>
+        <h3>Deep buy-side pedigree</h3>
+        <p>Our partners have originated, underwritten, and exited transactions across private equity, private credit, and public markets — on both sides of the table.</p>
+      </div>
+      <div class="lead-card reveal">
+        <div class="lead-role">Global Structuring</div>
+        <h3>Cross-border fluency</h3>
+        <p>Direct experience structuring mandates across the Americas, Europe, the Gulf, and Asia — with working command of the regulatory regimes that govern them.</p>
+      </div>
+      <div class="lead-card reveal">
+        <div class="lead-role">Industrial Operations</div>
+        <h3>Operators, not observers</h3>
+        <p>Leadership tenure inside manufacturing businesses, including precision and high-tolerance environments, where theory meets the production line.</p>
+      </div>
+    </div>
+    <p class="lead-note reveal">"We built the firm we always wanted to hire: <b>senior people, limited mandates, and accountability that survives the final invoice.</b>"</p>
+  </div>
+</section>
+
+<section class="reach" id="reach">
+  <div class="wrap">
+    <div class="reach-grid">
+      <div class="section-head reveal" style="margin-bottom:0">
+        <div class="eyebrow">Global Reach</div>
+        <h2>Anchored in Florida. Fluent everywhere.</h2>
+        <p>From our headquarters in Florida — a gateway between North American capital, Latin American growth, and transatlantic flows — we execute mandates across four continents.</p>
+      </div>
+      <div class="reveal">
+        <div class="region"><div class="region-name">Americas</div><p>US middle-market private equity, Latin American cross-border investment, and nearshoring-driven industrial strategy.</p></div>
+        <div class="region"><div class="region-name">Europe</div><p>Central European manufacturing champions, DACH industrial technology, and pan-European private credit.</p></div>
+        <div class="region"><div class="region-name">Middle East</div><p>Gulf family offices and sovereign-adjacent investors deploying into global private markets and advanced industry.</p></div>
+        <div class="region"><div class="region-name">Asia</div><p>Supply-chain realignment, precision-component sourcing strategy, and inbound investment into Asian manufacturing platforms.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="insights" id="insights">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Insights</div>
+      <h2>Perspectives from the vantage point.</h2>
+    </div>
+    <div class="insight-list reveal">
+      <a class="insight" href="#contact">
+        <div class="insight-tag">Private Credit</div>
+        <h3>Covenant discipline in a late-cycle direct-lending market: what underwriting standards must hold</h3>
+        <div class="insight-arrow">→</div>
+      </a>
+      <a class="insight" href="#contact">
+        <div class="insight-tag">Precision Mfg.</div>
+        <h3>The tolerance premium: why high-precision manufacturers command structurally higher multiples</h3>
+        <div class="insight-arrow">→</div>
+      </a>
+      <a class="insight" href="#contact">
+        <div class="insight-tag">Private Equity</div>
+        <h3>Nearshoring as a value-creation thesis: industrial buyouts in the Americas corridor</h3>
+        <div class="insight-arrow">→</div>
+      </a>
+      <a class="insight" href="#contact">
+        <div class="insight-tag">Family Offices</div>
+        <h3>Building direct-investment capability inside the single-family office: governance before deals</h3>
+        <div class="insight-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Engage Us</div>
+        <h2>The next decision deserves a <em>better vantage</em>.</h2>
+        <a class="btn btn-solid" href="mailto:engage@quantumvantage.com">Request a Consultation</a>
+      </div>
+      <div class="contact-info reveal">
+        <div class="contact-block">
+          <div class="contact-label">Headquarters</div>
+          <p>Quantum Vantage LLC<br>Florida, United States</p>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Email</div>
+          <a href="mailto:engage@quantumvantage.com">engage@quantumvantage.com</a>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Engagement Inquiries</div>
+          <p>Mandates are accepted selectively. All inquiries receive a senior-partner response within two business days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <p>© 2026 Quantum Vantage LLC · Florida, USA</p>
+    <p>Global Management Consultancy · Private Capital · Precision Industry</p>
+  </div>
+</footer>
+
+<script>
+// dial tick marks
+(function(){
+  const outer=document.getElementById('ticks');
+  const inner=document.getElementById('ticks-inner');
+  let o='',i='';
+  for(let d=0;d<360;d+=3){
+    const r=d*Math.PI/180,major=d%30===0,len=major?14:6;
+    const x1=250+Math.cos(r)*228,y1=250+Math.sin(r)*228;
+    const x2=250+Math.cos(r)*(228-len),y2=250+Math.sin(r)*(228-len);
+    o+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${major?1.3:0.7}" opacity="${major?0.9:0.4}"/>`;
+  }
+  for(let d=0;d<360;d+=15){
+    const r=d*Math.PI/180;
+    const x1=250+Math.cos(r)*150,y1=250+Math.sin(r)*150;
+    const x2=250+Math.cos(r)*141,y2=250+Math.sin(r)*141;
+    i+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#C2A14D" stroke-width="0.8" opacity="0.55"/>`;
+  }
+  outer.innerHTML=o;inner.innerHTML=i;
+})();
+
+// scroll reveal
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+
+// mobile menu
+function toggleMenu(btn){
+  const nl=document.getElementById('navlinks');
+  const open=nl.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open);
+}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('navlinks').classList.remove('open');
+}));
+</script>
+</body>
+</html>
